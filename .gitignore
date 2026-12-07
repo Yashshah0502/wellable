@@ -1,0 +1,6 @@
+.venv/
+.browser-profile/
+state/
+logs/
+.playwright-mcp/
+__pycache__/

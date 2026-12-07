@@ -1,0 +1,139 @@
+{
+  "dashboard_url": "https://app.wellable.co/dashboard",
+  "browser_profile_dir": ".browser-profile",
+  "browser_channel": "",
+  "slow_mo_ms": 1000,
+  "typing_delay_ms": 15,
+  "timeout_ms": 20000,
+  "login_timeout_sec": 300,
+  "delay_between_entries_sec": 1.0,
+  "bulk_days": 90,
+  "meals_per_day": [
+    "breakfast",
+    "lunch",
+    "dinner",
+    "snack"
+  ],
+  "avoid_repeat_days": 7,
+  "review_each_day": false,
+  "use_routine": true,
+  "max_activities_per_day": 2,
+  "routine_seed": 1,
+  "activity_routine": [
+    {
+      "activity": "Weight Lifting",
+      "minutes": 89,
+      "per_week": 4,
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri"
+      ]
+    },
+    {
+      "activity": "Cricket",
+      "minutes": 150,
+      "per_week": 1,
+      "days": [
+        "Sat",
+        "Sun"
+      ]
+    },
+    {
+      "activity": "Pickleball",
+      "minutes": 123,
+      "per_week": 1
+    },
+    {
+      "activity": "Badminton",
+      "minutes": 60,
+      "per_month": 3
+    },
+    {
+      "activity": "Basketball",
+      "minutes": 60,
+      "per_month": 2
+    },
+    {
+      "activity": "Hiking",
+      "distance_km": 8,
+      "per_month": 1,
+      "days": [
+        "Sat",
+        "Sun"
+      ]
+    }
+  ],
+  "activities_csv": "activities.csv",
+  "meals_file": "meals.json",
+  "apple_health_map": {
+    "AmericanFootball": "Football",
+    "Archery": "Archery",
+    "AustralianFootball": "Football",
+    "Badminton": "Badminton",
+    "Barre": "Barre",
+    "Baseball": "Baseball/Softball",
+    "Basketball": "Basketball",
+    "Boxing": "Boxing",
+    "CardioDance": "Dancing",
+    "Climbing": "Climbing",
+    "Cooldown": "Stretching/Mobility",
+    "CoreTraining": "Other Movement",
+    "Cricket": "Cricket",
+    "CrossCountrySkiing": "Cross Country Skiing",
+    "CrossTraining": "CrossFit/Cross Training",
+    "Cycling": "Cycling (Time)",
+    "Dance": "Dancing",
+    "DiscSports": "Disc Golf",
+    "DownhillSkiing": "Skiing/Snowboarding",
+    "Elliptical": "Elliptical",
+    "EquestrianSports": "Horseback Riding",
+    "Fencing": "Fencing",
+    "Fishing": "Fishing",
+    "Flexibility": "Stretching/Mobility",
+    "FunctionalStrengthTraining": "Weight Lifting",
+    "Golf": "Golf",
+    "HandCycling": "Handcycling",
+    "HighIntensityIntervalTraining": "HIIT",
+    "Hiking": "Hiking",
+    "Hockey": "Hockey",
+    "Hunting": "Hunting",
+    "JumpRope": "Jump Rope",
+    "Kickboxing": "Martial Arts",
+    "MartialArts": "Martial Arts",
+    "MindAndBody": "Meditation/Mindfulness",
+    "MixedCardio": "Other Movement",
+    "Other": "Other Movement",
+    "PaddleSports": "Canoeing/Kayaking",
+    "Pickleball": "Pickleball",
+    "Pilates": "Pilates",
+    "PreparationAndRecovery": "Stretching/Mobility",
+    "Racquetball": "Squash",
+    "Rowing": "Rowing",
+    "Rugby": "Rugby",
+    "Running": "Running (Time)",
+    "Sailing": "Sailing",
+    "SkatingSports": "Skating",
+    "Snowboarding": "Skiing/Snowboarding",
+    "SnowSports": "Skiing/Snowboarding",
+    "Soccer": "Soccer",
+    "SocialDance": "Dancing",
+    "Softball": "Baseball/Softball",
+    "Squash": "Squash",
+    "StairClimbing": "Other Movement",
+    "Stairs": "Other Movement",
+    "StepTraining": "Other Movement",
+    "SurfingSports": "Surfing",
+    "Swimming": "Swimming",
+    "TableTennis": "Table Tennis",
+    "TaiChi": "Tai Chi",
+    "Tennis": "Tennis",
+    "TraditionalStrengthTraining": "Weight Lifting",
+    "Volleyball": "Volleyball",
+    "Walking": "Walking (Time)",
+    "WaterPolo": "Water Polo",
+    "Yoga": "Yoga"
+  }
+}

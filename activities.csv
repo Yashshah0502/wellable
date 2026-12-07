@@ -1,0 +1,40 @@
+# Your recorded workouts, one per line. Lines starting with # are ignored.
+# date: YYYY-MM-DD | activity: exactly as in Wellable's dropdown (e.g. Cricket, Tennis, Hiking, Walking (Time))
+# Fill minutes for time-based activities, distance_km for Hiking / Running (Distance) / Cycling (Distance) /
+# Walking (Distance) / Handcycling, and steps for Walking (Steps). Sessions over 300 min are split automatically.
+# Examples:
+# 2026-11-02,Cricket,120,,,evening match
+# 2026-11-03,Hiking,,9.6,,
+# 2026-11-04,Walking (Time),40,,,
+date,activity,minutes,distance_km,steps,note
+2026-11-17,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-11-18,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-11-19,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-11-20,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-11-21,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-11-22,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-11-23,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-11-24,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-11-25,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-11-26,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-11-27,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-11-28,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-11-29,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-11-30,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-12-01,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-12-02,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-12-03,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-12-04,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-12-05,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-12-06,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-12-07,Breathwork,25,,,morning breathing exercise (self-reported)
+2026-11-27,Pickleball,60,,,community pickleball 10-11pm (self-reported)
+2026-11-28,Pickleball,60,,,community pickleball 10-11pm (self-reported)
+2026-11-29,Pickleball,60,,,community pickleball 10-11pm (self-reported)
+2026-11-30,Pickleball,60,,,community pickleball 10-11pm (self-reported)
+2026-12-01,Pickleball,60,,,community pickleball 10-11pm (self-reported)
+2026-12-02,Pickleball,60,,,community pickleball 10-11pm (self-reported)
+2026-12-03,Pickleball,60,,,community pickleball 10-11pm (self-reported)
+2026-12-04,Pickleball,60,,,community pickleball 10-11pm (self-reported)
+2026-12-05,Pickleball,60,,,community pickleball 10-11pm (self-reported)
+2026-12-06,Pickleball,60,,,community pickleball 10-11pm (self-reported)

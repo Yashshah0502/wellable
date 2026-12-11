@@ -4,3 +4,5 @@ state/
 logs/
 .playwright-mcp/
 __pycache__/
+config.local.json
+my-activities.csv

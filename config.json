@@ -2,12 +2,13 @@
   "dashboard_url": "https://app.wellable.co/dashboard",
   "browser_profile_dir": ".browser-profile",
   "browser_channel": "",
-  "slow_mo_ms": 1000,
+  "slow_mo_ms": 250,
   "typing_delay_ms": 15,
   "timeout_ms": 20000,
   "login_timeout_sec": 300,
   "delay_between_entries_sec": 1.0,
   "bulk_days": 90,
+  "backfill_from": "2026-10-21",
   "meals_per_day": [
     "breakfast",
     "lunch",
@@ -17,7 +18,7 @@
   "avoid_repeat_days": 7,
   "review_each_day": false,
   "use_routine": true,
-  "max_activities_per_day": 2,
+  "max_activities_per_day": 1,
   "routine_seed": 1,
   "activity_routine": [
     {

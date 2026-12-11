@@ -7,7 +7,7 @@ Commands (see README.md):
     python wellable.py login                       # first run: log in manually, session is saved
     python wellable.py status  [--days 90]         # what is already logged, per day
     python wellable.py daily   [--date YYYY-MM-DD] [--activity "Cricket 45"] [--dry-run]
-    python wellable.py bulk    [--days 90 | --from YYYY-MM-DD --to YYYY-MM-DD] [--dry-run]
+    python wellable.py bulk    [--days 90 | --from YYYY-MM-DD --to YYYY-MM-DD] [--dry-run]   # default: backfill_from → today
     python wellable.py import-health ~/Downloads/export.zip [--days 90]
 """
 from __future__ import annotations
@@ -73,13 +73,14 @@ DEFAULT_CONFIG = {
     "typing_delay_ms": 15,
     "review_each_day": True,
     "use_routine": False,
-    "max_activities_per_day": 2,
+    "max_activities_per_day": 1,
     "routine_seed": 1,
     "activity_routine": [],
     "timeout_ms": 20000,
     "login_timeout_sec": 300,
     "delay_between_entries_sec": 1.0,
     "bulk_days": 90,
+    "backfill_from": "",
     "meals_per_day": ["breakfast", "lunch", "dinner", "snack"],
     "avoid_repeat_days": 7,
     "activities_csv": "activities.csv",
@@ -111,6 +112,13 @@ def load_config(path: Path) -> dict:
             raise WellableError(f"{path.name} is not valid JSON: {e}") from e
     else:
         log.warning("Config %s not found, using defaults", path)
+    # Personal overrides that are not committed to git (e.g. {"max_activities_per_day": 2}).
+    local = path.with_name(path.stem + ".local.json")
+    if local.exists():
+        try:
+            cfg.update({k: v for k, v in json.loads(local.read_text()).items() if not k.startswith("_")})
+        except json.JSONDecodeError as e:
+            raise WellableError(f"{local.name} is not valid JSON: {e}") from e
     return cfg
 
 
@@ -854,7 +862,12 @@ def cmd_log(cfg, args, mode: str):
         day = date.fromisoformat(args.date) if args.date else today
         days = [day]
     else:
-        start = date.fromisoformat(args.date_from) if args.date_from else today - timedelta(days=args.days or cfg["bulk_days"])
+        if args.date_from:
+            start = date.fromisoformat(args.date_from)
+        elif not args.days and cfg.get("backfill_from"):
+            start = date.fromisoformat(cfg["backfill_from"])
+        else:
+            start = today - timedelta(days=args.days or cfg["bulk_days"])
         end = date.fromisoformat(args.date_to) if args.date_to else today
         if start > end:
             raise WellableError("--from is after --to")
@@ -1046,7 +1059,7 @@ def main(argv=None) -> int:
         if name == "daily":
             s.add_argument("--date", help="YYYY-MM-DD (default: today)")
         else:
-            s.add_argument("--days", type=int, help="how many days back (default: bulk_days in config)")
+            s.add_argument("--days", type=int, help="how many days back (default: backfill_from, else bulk_days)")
             s.add_argument("--from", dest="date_from", help="start date YYYY-MM-DD")
             s.add_argument("--to", dest="date_to", help="end date YYYY-MM-DD (default: today)")
 

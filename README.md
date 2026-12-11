@@ -1,54 +1,93 @@
 # Wellable logger
 
-A local Python + Playwright script that logs **Physical Activity** and **Nutrition** entries on
-<https://app.wellable.co/dashboard>. It runs entirely on your Mac in a visible browser window. There is no
-hosting, no cloud service and no LLM API.
+Logs your **workouts** and **meals** on [Wellable](https://app.wellable.co/dashboard) for you. It runs on your
+own computer in a browser window you can watch. There's nothing to host and no API keys.
+
+## Quick start with Claude Code (easiest)
+
+```bash
+git clone https://github.com/Yashshah0502/wellable.git
+cd wellable
+claude
+```
+
+Then tell Claude:
+
+> **Set this up and run it for me.**
+
+Claude reads [AGENTS.md](AGENTS.md), installs everything, opens a browser window and backfills your entries
+from **Oct 21** to today. Your only job is to **sign in to Wellable in that browser window** with your email
+and password. Claude never sees your password.
+
+After that, each day open Claude in the folder and say **"run my Wellable daily"**.
+
+## What gets logged
+
+- **One workout a day at most**, picked from the routine in `config.json`: Weight Lifting, Cricket,
+  Pickleball, Badminton, Basketball and Hiking. If you usually do two, set `"max_activities_per_day": 2` in
+  `config.local.json`.
+- **Breakfast, lunch, dinner and snack**, picked from the vegetarian options in `meals.json`. The same dish
+  doesn't come up twice in 7 days.
+- **Nothing twice.** Before submitting, it reads your Wellable Activity Log and skips anything already
+  there, including entries you added by hand. Rerunning is always safe.
+
+## Quick start by hand
+
+```bash
+./setup.sh                                    # one time: Python packages + browser
+.venv/bin/python wellable.py login            # one time: sign in in the window that opens
+.venv/bin/python wellable.py bulk --dry-run   # preview the Oct 21 → today backfill
+.venv/bin/python wellable.py bulk --yes       # submit it (takes 30–60 min; you can watch)
+.venv/bin/python wellable.py daily --yes      # every day after that
+```
+
+On Windows, use `py -m venv .venv`, `.venv\Scripts\python -m pip install -r requirements.txt` and
+`.venv\Scripts\python -m playwright install chromium` instead of `./setup.sh`, then run the same commands
+with `.venv\Scripts\python`.
+
+## Your own settings: `config.local.json`
+
+`setup.sh` creates `config.local.json`. Anything you put there overrides `config.json` and stays on your
+computer; git ignores it. Examples:
+
+```json
+{
+  "routine_seed": 48213,
+  "max_activities_per_day": 2,
+  "meals_per_day": ["breakfast", "lunch", "dinner"],
+  "activity_routine": [
+    {"activity": "Running (Time)", "minutes": 30, "per_week": 3},
+    {"activity": "Yoga", "minutes": 45, "per_week": 2, "days": ["Sat", "Sun"]}
+  ]
+}
+```
+
+`routine_seed` decides which days each workout lands on. Each person gets their own from `setup.sh`.
 
 ## How it works
 
 - **Entries go in through the web page itself.** For each entry the script opens the dashboard, switches to the
-  Physical Activity or Nutrition tab, sets the date, picks the activity type or meal type, fills the
-  minutes/distance/steps or meal description, and clicks **ADD**. Wellable's own validation and submit code run,
-  exactly as when you do it by hand. The script then waits for Wellable's "added" response before moving on.
-- **It checks for duplicates before submitting.** It first reads your Activity Log, the same data behind the
-  "ACTIVITY LOG" list on the dashboard. It skips any meal type (Breakfast/Lunch/Dinner/Snack) or activity
-  already logged for that date, and checks again just before submitting. A local record of everything it has
-  submitted (`state/submitted.jsonl`) is a second safety net. If the Activity Log can't be read, the run stops.
-- **Your login is saved.** The browser profile lives in `.browser-profile/`. You log in by hand once and later
-  runs reuse that session. If the session expires, the browser waits for you to log in again.
-- **The browser stays visible** and does everything a person would: it clicks the tab, opens the calendar and
-  clicks back to the right month and day, opens the dropdown and clicks the option, types the minutes or meal,
-  and clicks ADD. `slow_mo_ms` (250 ms) keeps it quick but easy to follow.
-
-## Setup (once)
-
-```bash
-cd ~/Documents/Wellable
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python -m playwright install chromium
-python wellable.py login          # log in to Wellable in the window that opens
-```
-
-Run `source .venv/bin/activate` again in any new terminal before using the commands below.
+  Physical Activity or Nutrition tab, sets the date, picks the activity or meal type, fills in the
+  minutes/distance or meal description, and clicks **ADD**, then waits for Wellable to confirm.
+- **Your login is saved** in `.browser-profile/`. You sign in once, and later runs reuse that session. If the
+  session expires, the browser waits for you to sign in again.
+- A local record of everything submitted (`state/submitted.jsonl`) is a second guard against duplicates.
 
 ## Commands
 
 | What | Command |
 |---|---|
-| See what's already logged (✓ per meal, plus manual activities) | `python wellable.py status --days 90` |
-| Preview the backfill without submitting anything | `python wellable.py bulk --dry-run` |
-| Backfill the last 90 days (review each day, then submit) | `python wellable.py bulk` |
-| Backfill a specific range | `python wellable.py bulk --from 2026-09-01 --to 2026-11-30` |
-| Log today, no questions asked | `python wellable.py daily --yes` |
+| See what's already logged | `python wellable.py status --days 30` |
+| Preview the backfill (nothing submitted) | `python wellable.py bulk --dry-run` |
+| Backfill from `backfill_from` (Oct 21) to today | `python wellable.py bulk --yes` |
+| Backfill a specific range | `python wellable.py bulk --from 2026-11-01 --to 2026-11-30 --yes` |
+| Log today | `python wellable.py daily --yes` |
 | Log today with a specific workout | `python wellable.py daily --yes --activity "Cricket 150"` |
-| Backfill without any prompts | `python wellable.py bulk --days 60 --yes` |
-| Log a specific day | `python wellable.py daily --date 2026-12-01` |
+| Log a specific day | `python wellable.py daily --date 2026-12-01 --yes` |
 | Import Apple Health workouts into `activities.csv` | `python wellable.py import-health ~/Downloads/export.zip` |
 
-Add `-v` to any command for debug output. Every run writes a full log to `logs/run-*.log`. When an entry fails,
-a screenshot is saved to `logs/`.
+Use `.venv/bin/python` in place of `python`, or run `source .venv/bin/activate` first. Add `-v` for debug
+output. Every run writes a full log to `logs/run-*.log`, and a screenshot is saved there when an entry fails.
 
 ## Your activities
 
@@ -56,10 +95,10 @@ Each day's activities come from one of three sources, in this order of priority:
 
 1. **Your own records:** `activities.csv` rows or `--activity` for that date.
 2. **Nothing**, if you already logged workouts on Wellable yourself that day.
-3. **Your routine** (`activity_routine` in `config.json`). For each week or month, the script picks exactly N
-   days for each item. The picks are seeded, so a dry run and the real run produce the same days. A day never
-   gets more than `max_activities_per_day` activities. Set `"use_routine": false`, or pass `--no-routine`, to
-   turn the routine off.
+3. **Your routine** (`activity_routine` in `config.json` or `config.local.json`). For each week or month, the
+   script picks exactly N days for each item. The picks are seeded, so a dry run and the real run produce the
+   same days. A day never gets more than `max_activities_per_day` activities (1 by default). Set
+   `"use_routine": false`, or pass `--no-routine`, to turn the routine off.
 
 ```json
 {"activity": "Weight Lifting", "minutes": 60, "per_week": 4, "days": ["Mon","Tue","Wed","Thu","Fri"]},
@@ -131,7 +170,8 @@ After reviewing, the script shows the full list and asks once more before submit
 | `review_each_day` | `true` = confirm or adjust each day's entries; `false` = submit the plan as shown |
 | `use_routine`, `activity_routine`, `max_activities_per_day`, `routine_seed` | Activity routine (see above). Change `routine_seed` to get a different spread of days |
 | `browser_channel` | Leave `""` for Playwright's Chromium, or set `"chrome"` to use your installed Google Chrome |
-| `bulk_days` | Default backfill window for `bulk` and `import-health` (90) |
+| `backfill_from` | Start date for `bulk` when no `--from`/`--days` is given (`2026-10-21`) |
+| `bulk_days` | Backfill window when `backfill_from` is empty, and for `import-health` (90) |
 | `meals_per_day` | Which meals to log each day, e.g. `["breakfast","lunch","dinner"]` |
 | `avoid_repeat_days` | Don't suggest the same meal again within this many days |
 | `delay_between_entries_sec` | Pause between submissions |
@@ -142,7 +182,10 @@ After reviewing, the script shows the full list and asks once more before submit
 
 ```
 wellable.py        the script
-config.json        settings
+setup.sh           one-time setup
+AGENTS.md          step-by-step instructions for Claude / AI agents (CLAUDE.md points here)
+config.json        shared settings
+config.local.json  your personal overrides (not committed)
 meals.json         vegetarian meal options
 activities.csv     your recorded workouts
 .browser-profile/  saved browser session (private: contains your login)
